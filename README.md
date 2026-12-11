@@ -65,3 +65,12 @@ In `.claude/settings.json`:
 ```
 
 Only allow read-only or safe commands. Never a blanket `Bash(*)`.
+
+## 11. Install plugins from any GitHub repo
+
+```
+/plugin marketplace add owner/repo
+/plugin install name@marketplace
+```
+
+A repo with a `.claude-plugin/marketplace.json` works as its own marketplace. Handy for sharing your team's commands.
