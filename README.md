@@ -1,0 +1,67 @@
+# claude-code-tips
+
+Small Claude Code tips I actually use. One a day, short, no fluff.
+If one saved you time, a star helps. If you know a better one, open a PR.
+
+## 1. Keep CLAUDE.md short
+
+Claude Code reads `CLAUDE.md` from your project root at the start of every session.
+Put only rules it keeps getting wrong: how to run tests, what never to touch, naming.
+A 500-line CLAUDE.md eats context every single session.
+
+## 2. Pick up where you left off
+
+```
+claude -c      # continue the last conversation in this folder
+claude -r      # pick an older one from a list
+```
+
+## 3. Use it in scripts
+
+```
+claude -p "summarise the last 5 commits" 
+git diff | claude -p "write a commit message for this"
+```
+
+`-p` prints the answer and exits. Good for git hooks and CI.
+
+## 4. Point at files with @
+
+`explain @src/auth.py` pulls that file in directly, so it doesn't have to search for it.
+
+## 5. Interrupt early
+
+Press `Esc` the moment it heads the wrong way. Press `Esc` twice to jump back and edit an earlier message.
+Cheaper than letting it finish and undoing.
+
+## 6. /clear between tasks
+
+Old context from the last task confuses the next one. `/clear` gives a clean start.
+`/compact` keeps a summary instead, if you still need some of it.
+
+## 7. Plan before big changes
+
+`Shift+Tab` cycles the modes. In plan mode it reads and proposes, but doesn't edit until you say yes.
+
+## 8. Run a shell command yourself
+
+Start a line with `!` (like `!git status`) to run it straight away. The output lands in the chat, so Claude sees it too.
+
+## 9. Make your own slash commands
+
+Drop a markdown file in `.claude/commands/`, e.g. `.claude/commands/review.md`, and it becomes `/review`.
+Write the prompt you keep typing once.
+
+## 10. Stop the permission prompts for safe commands
+
+In `.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm test:*)", "Bash(git status)"]
+  }
+}
+```
+
+Only allow read-only or safe commands. Never a blanket `Bash(*)`.
