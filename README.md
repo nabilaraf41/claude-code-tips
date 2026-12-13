@@ -74,3 +74,14 @@ Only allow read-only or safe commands. Never a blanket `Bash(*)`.
 ```
 
 A repo with a `.claude-plugin/marketplace.json` works as its own marketplace. Handy for sharing your team's commands.
+
+## 12. Personal skills vs project skills
+
+A skill is a folder with a `SKILL.md` in it.
+
+```
+~/.claude/skills/my-skill/SKILL.md    # yours, works in every project
+.claude/skills/my-skill/SKILL.md      # this project only, commit it and the team gets it
+```
+
+The `description` at the top is what Claude uses to decide when to load it, so say when to use it, not just what it is.
