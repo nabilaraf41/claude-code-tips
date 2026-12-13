@@ -85,3 +85,8 @@ A skill is a folder with a `SKILL.md` in it.
 ```
 
 The `description` at the top is what Claude uses to decide when to load it, so say when to use it, not just what it is.
+
+## 13. Don't install 30 plugins
+
+Every installed skill puts its name and description in front of Claude in every session, used or not.
+Keep the few you use each week and remove the rest. `/context` shows what is filling the window.
