@@ -90,3 +90,8 @@ The `description` at the top is what Claude uses to decide when to load it, so s
 
 Every installed skill puts its name and description in front of Claude in every session, used or not.
 Keep the few you use each week and remove the rest. `/context` shows what is filling the window.
+
+## 14. Read a stranger's pull request before you run it
+
+Ask Claude to go through the diff first: which files changed, any new imports, network calls, workflow edits or hidden characters.
+Only check out and run the branch after that. Running the tests of a bad PR already runs its code.
