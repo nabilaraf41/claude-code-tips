@@ -100,3 +100,8 @@ Only check out and run the branch after that. Running the tests of a bad PR alre
 
 If your repo has `.claude-plugin/plugin.json` and a `commands/` folder, people can install it with `/plugin marketplace add you/repo`.
 Write the command as instructions, not just "run X": say what to show, what to ask before changing files, and what never to print.
+
+## 16. Fake secrets in tests: build them at run time
+
+If a test needs a key-shaped string, write `"gh" + "p_" + "a1B2" * 9` instead of the whole token.
+GitHub push protection and secret scanners (including your own) won't flag the file, and the test still gets a realistic value.
