@@ -95,3 +95,8 @@ Keep the few you use each week and remove the rest. `/context` shows what is fil
 
 Ask Claude to go through the diff first: which files changed, any new imports, network calls, workflow edits or hidden characters.
 Only check out and run the branch after that. Running the tests of a bad PR already runs its code.
+
+## 15. Ship a slash command with your tool
+
+If your repo has `.claude-plugin/plugin.json` and a `commands/` folder, people can install it with `/plugin marketplace add you/repo`.
+Write the command as instructions, not just "run X": say what to show, what to ask before changing files, and what never to print.
