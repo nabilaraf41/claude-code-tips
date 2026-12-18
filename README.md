@@ -105,3 +105,8 @@ Write the command as instructions, not just "run X": say what to show, what to a
 
 If a test needs a key-shaped string, write `"gh" + "p_" + "a1B2" * 9` instead of the whole token.
 GitHub push protection and secret scanners (including your own) won't flag the file, and the test still gets a realistic value.
+
+## 17. Tell a slash command what never to print
+
+A command that runs a security tool should say so in its own instructions: "never print the full key", "ask before rewriting history".
+Claude follows the command file, so the safety rule travels with the plugin instead of depending on the user's prompt.
