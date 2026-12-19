@@ -110,3 +110,7 @@ GitHub push protection and secret scanners (including your own) won't flag the f
 
 A command that runs a security tool should say so in its own instructions: "never print the full key", "ask before rewriting history".
 Claude follows the command file, so the safety rule travels with the plugin instead of depending on the user's prompt.
+
+## 18. Run `claude plugin validate` before you share a plugin
+
+`claude plugin validate .` checks the manifests, and `--profile directory` adds the checks the plugin directory runs: a README of at least 40 words, an icon, a marketplace description. It takes seconds and catches what users would trip over first.
