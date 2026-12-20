@@ -114,3 +114,7 @@ Claude follows the command file, so the safety rule travels with the plugin inst
 ## 18. Run `claude plugin validate` before you share a plugin
 
 `claude plugin validate .` checks the manifests, and `--profile directory` adds the checks the plugin directory runs: a README of at least 40 words, an icon, a marketplace description. It takes seconds and catches what users would trip over first.
+
+## 19. Point plugin commands at `${CLAUDE_PLUGIN_ROOT}`
+
+A slash command that runs a script shouldn't hard-code `~/.claude/my-script.py`: once it's installed as a plugin, the script lives in the plugin's own folder. Write `python "${CLAUDE_PLUGIN_ROOT}/my-script.py"` in the command file, and it works wherever the plugin gets installed.
