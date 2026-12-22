@@ -118,3 +118,7 @@ Claude follows the command file, so the safety rule travels with the plugin inst
 ## 19. Point plugin commands at `${CLAUDE_PLUGIN_ROOT}`
 
 A slash command that runs a script shouldn't hard-code `~/.claude/my-script.py`: once it's installed as a plugin, the script lives in the plugin's own folder. Write `python "${CLAUDE_PLUGIN_ROOT}/my-script.py"` in the command file, and it works wherever the plugin gets installed.
+
+## 20. Look at a screenshot, not only at the numbers
+
+I had Claude test a BMI page by reading the results from the DOM. Every number was right, and the page was still broken: the gauge needle was floating away from its centre. A headless screenshot (`chrome --headless=new --screenshot=out.png page.html`) showed it at once. For anything visual, ask for both checks.
