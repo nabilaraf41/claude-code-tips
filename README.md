@@ -122,3 +122,7 @@ A slash command that runs a script shouldn't hard-code `~/.claude/my-script.py`:
 ## 20. Look at a screenshot, not only at the numbers
 
 I had Claude test a BMI page by reading the results from the DOM. Every number was right, and the page was still broken: the gauge needle was floating away from its centre. A headless screenshot (`chrome --headless=new --screenshot=out.png page.html`) showed it at once. For anything visual, ask for both checks.
+
+## 21. Give it a fake database to test with
+
+A web app I was fixing saves straight to a live database that my friends use. Before letting Claude test anything, I had it replace `window.fetch` in a copy of the page with a function that returns made-up players and records every write. It could then add, vote, delete and even test "the server says no", and the real data was never touched. Say it plainly in the prompt: "test on a copy with a fake fetch, never call the real URL".
