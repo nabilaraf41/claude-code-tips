@@ -126,3 +126,7 @@ I had Claude test a BMI page by reading the results from the DOM. Every number w
 ## 21. Give it a fake database to test with
 
 A web app I was fixing saves straight to a live database that my friends use. Before letting Claude test anything, I had it replace `window.fetch` in a copy of the page with a function that returns made-up players and records every write. It could then add, vote, delete and even test "the server says no", and the real data was never touched. Say it plainly in the prompt: "test on a copy with a fake fetch, never call the real URL".
+
+## 22. Break the check, then see if the test notices
+
+A passing test proves little if it would pass anyway. After Claude writes a test for something important, ask: "weaken the check in a copy and run the test again". I did this with a file name check, and the test failed on exactly the case I'd weakened. That's the result you want. If the test still passes, it isn't testing anything.
