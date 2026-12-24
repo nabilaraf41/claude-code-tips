@@ -3,6 +3,38 @@
 Small Claude Code tips I actually use. One a day, short, no fluff.
 If one saved you time, a star helps. If you know a better one, open a PR.
 
+## Find a tip
+
+**Everyday use**
+- [Keep CLAUDE.md short](#1-keep-claudemd-short)
+- [Pick up where you left off](#2-pick-up-where-you-left-off)
+- [Point at files with @](#4-point-at-files-with-)
+- [Interrupt early](#5-interrupt-early)
+- [/clear between tasks](#6-clear-between-tasks)
+- [Plan before big changes](#7-plan-before-big-changes)
+- [Run a shell command yourself](#8-run-a-shell-command-yourself)
+- [Stop the permission prompts for safe commands](#10-stop-the-permission-prompts-for-safe-commands)
+
+**Commands, skills and plugins**
+- [Use it in scripts](#3-use-it-in-scripts)
+- [Make your own slash commands](#9-make-your-own-slash-commands)
+- [Install plugins from any GitHub repo](#11-install-plugins-from-any-github-repo)
+- [Personal skills vs project skills](#12-personal-skills-vs-project-skills)
+- [Don't install 30 plugins](#13-dont-install-30-plugins)
+- [Ship a slash command with your tool](#15-ship-a-slash-command-with-your-tool)
+- [Run `claude plugin validate` before you share a plugin](#18-run-claude-plugin-validate-before-you-share-a-plugin)
+- [Point plugin commands at `${CLAUDE_PLUGIN_ROOT}`](#19-point-plugin-commands-at-claude_plugin_root)
+
+**Staying safe**
+- [Read a stranger's pull request before you run it](#14-read-a-strangers-pull-request-before-you-run-it)
+- [Fake secrets in tests: build them at run time](#16-fake-secrets-in-tests-build-them-at-run-time)
+- [Tell a slash command what never to print](#17-tell-a-slash-command-what-never-to-print)
+
+**Testing**
+- [Look at a screenshot, not only at the numbers](#20-look-at-a-screenshot-not-only-at-the-numbers)
+- [Give it a fake database to test with](#21-give-it-a-fake-database-to-test-with)
+- [Break the check, then see if the test notices](#22-break-the-check-then-see-if-the-test-notices)
+
 ## 1. Keep CLAUDE.md short
 
 Claude Code reads `CLAUDE.md` from your project root at the start of every session.
