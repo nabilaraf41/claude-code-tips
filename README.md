@@ -34,6 +34,7 @@ If one saved you time, a star helps. If you know a better one, open a PR.
 - [Look at a screenshot, not only at the numbers](#20-look-at-a-screenshot-not-only-at-the-numbers)
 - [Give it a fake database to test with](#21-give-it-a-fake-database-to-test-with)
 - [Break the check, then see if the test notices](#22-break-the-check-then-see-if-the-test-notices)
+- [Make it prove a number before you publish it](#23-make-it-prove-a-number-before-you-publish-it)
 
 ## 1. Keep CLAUDE.md short
 
@@ -162,3 +163,14 @@ A web app I was fixing saves straight to a live database that my friends use. Be
 ## 22. Break the check, then see if the test notices
 
 A passing test proves little if it would pass anyway. After Claude writes a test for something important, ask: "weaken the check in a copy and run the test again". I did this with a file name check, and the test failed on exactly the case I'd weakened. That's the result you want. If the test still passes, it isn't testing anything.
+
+## 23. Make it prove a number before you publish it
+
+"6 of 18 apps have a serious problem" looked great for my README. Before using it I asked for each of the six to be opened and checked.
+Three were only demo logins or weak test keys. The honest number was 3.
+
+```
+Before I publish this number: open every case behind it, and tell me which ones don't really count.
+```
+
+A summary counts matches. It doesn't know if a match matters until something reads it.
