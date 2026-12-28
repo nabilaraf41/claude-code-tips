@@ -35,6 +35,7 @@ If one saved you time, a star helps. If you know a better one, open a PR.
 - [Give it a fake database to test with](#21-give-it-a-fake-database-to-test-with)
 - [Break the check, then see if the test notices](#22-break-the-check-then-see-if-the-test-notices)
 - [Make it prove a number before you publish it](#23-make-it-prove-a-number-before-you-publish-it)
+- [Compare old and new on a real project](#24-compare-old-and-new-on-a-real-project)
 
 ## 1. Keep CLAUDE.md short
 
@@ -174,3 +175,14 @@ Before I publish this number: open every case behind it, and tell me which ones 
 ```
 
 A summary counts matches. It doesn't know if a match matters until something reads it.
+
+## 24. Compare old and new on a real project
+
+After changing a checker, a parser or anything that reads other people's files, unit tests aren't enough. Ask for this too:
+
+```
+Run the version from git HEAD and the new version on two big open source projects.
+Show me only the lines that differ, and explain each one.
+```
+
+I taught a tool to find one more way of reading settings. All tests passed. The comparison showed a new false alarm that every Django project would have had.
