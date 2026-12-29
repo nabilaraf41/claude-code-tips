@@ -7,6 +7,7 @@ If one saved you time, a star helps. If you know a better one, open a PR.
 
 **Everyday use**
 - [Keep CLAUDE.md short](#1-keep-claudemd-short)
+- [Have both CLAUDE.md and AGENTS.md? Link them](#25-have-both-claudemd-and-agentsmd-link-them)
 - [Pick up where you left off](#2-pick-up-where-you-left-off)
 - [Point at files with @](#4-point-at-files-with-)
 - [Interrupt early](#5-interrupt-early)
@@ -186,3 +187,17 @@ Show me only the lines that differ, and explain each one.
 ```
 
 I taught a tool to find one more way of reading settings. All tests passed. The comparison showed a new false alarm that every Django project would have had.
+
+## 25. Have both CLAUDE.md and AGENTS.md? Link them
+
+Newer Claude Code versions read `AGENTS.md`, but by default only when there's no `CLAUDE.md`. Add a `CLAUDE.md` and Claude stops reading the other one, without telling you.
+
+Put this line in `CLAUDE.md`:
+
+```
+@AGENTS.md
+```
+
+Now both are loaded, and you can add Claude-only rules below it. Don't put backticks around the line, or it's just text. A `CLAUDE.local.md` counts as a `CLAUDE.md` here too.
+
+[Docs](https://code.claude.com/docs/en/memory#agents-md)
