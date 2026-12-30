@@ -37,6 +37,7 @@ If one saved you time, a star helps. If you know a better one, open a PR.
 - [Break the check, then see if the test notices](#22-break-the-check-then-see-if-the-test-notices)
 - [Make it prove a number before you publish it](#23-make-it-prove-a-number-before-you-publish-it)
 - [Compare old and new on a real project](#24-compare-old-and-new-on-a-real-project)
+- [A new test has to fail first](#26-a-new-test-has-to-fail-first)
 
 ## 1. Keep CLAUDE.md short
 
@@ -201,3 +202,13 @@ Put this line in `CLAUDE.md`:
 Now both are loaded, and you can add Claude-only rules below it. Don't put backticks around the line, or it's just text. A `CLAUDE.local.md` counts as a `CLAUDE.md` here too.
 
 [Docs](https://code.claude.com/docs/en/memory#agents-md)
+
+## 26. A new test has to fail first
+
+I asked for a fix and a test together. Both arrived, everything was green, and the test was useless: it used a file the old code could already handle. I only noticed because I ran the test before the fix went in, and it passed.
+
+```
+Write the test first and run it. Show me it failing for the right reason, then write the fix.
+```
+
+If the fix is already there, take it out for a minute and run the test again. Read the error too: "failed" because of a typo in the test doesn't count. This is [tip 22](#22-break-the-check-then-see-if-the-test-notices) for bugs instead of checks.
