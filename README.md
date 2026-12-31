@@ -30,6 +30,7 @@ If one saved you time, a star helps. If you know a better one, open a PR.
 - [Read a stranger's pull request before you run it](#14-read-a-strangers-pull-request-before-you-run-it)
 - [Fake secrets in tests: build them at run time](#16-fake-secrets-in-tests-build-them-at-run-time)
 - [Tell a slash command what never to print](#17-tell-a-slash-command-what-never-to-print)
+- [Before a big delete, ask for the list](#27-before-a-big-delete-ask-for-the-list)
 
 **Testing**
 - [Look at a screenshot, not only at the numbers](#20-look-at-a-screenshot-not-only-at-the-numbers)
@@ -212,3 +213,16 @@ Write the test first and run it. Show me it failing for the right reason, then w
 ```
 
 If the fix is already there, take it out for a minute and run the test again. Read the error too: "failed" because of a typo in the test doesn't count. This is [tip 22](#22-break-the-check-then-see-if-the-test-notices) for bugs instead of checks.
+
+## 27. Before a big delete, ask for the list
+
+"Delete the duplicates" sounds clear until you see what counts as a duplicate. So I split it into two messages:
+
+```
+Find what you would delete. Show me the folders, how many files and how many GB. Don't delete anything yet.
+```
+
+Then I read the list, and only then say yes, naming the folder. Two things worth asking for:
+
+- **A log file.** Every path and size it removes, saved somewhere you'll find it.
+- **Whether it can be undone.** A folder bigger than your Recycle Bin is just gone, and `rm` never uses the bin at all.
