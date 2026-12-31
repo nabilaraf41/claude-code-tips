@@ -12,6 +12,7 @@ If one saved you time, a star helps. If you know a better one, open a PR.
 - [Point at files with @](#4-point-at-files-with-)
 - [Interrupt early](#5-interrupt-early)
 - [/clear between tasks](#6-clear-between-tasks)
+- [Don't come back to a huge chat after a break](#28-dont-come-back-to-a-huge-chat-after-a-break)
 - [Plan before big changes](#7-plan-before-big-changes)
 - [Run a shell command yourself](#8-run-a-shell-command-yourself)
 - [Stop the permission prompts for safe commands](#10-stop-the-permission-prompts-for-safe-commands)
@@ -226,3 +227,14 @@ Then I read the list, and only then say yes, naming the folder. Two things worth
 
 - **A log file.** Every path and size it removes, saved somewhere you'll find it.
 - **Whether it can be undone.** A folder bigger than your Recycle Bin is just gone, and `rm` never uses the bin at all.
+
+## 28. Don't come back to a huge chat after a break
+
+I looked through a week of my own logs to see which messages used the most. Four of the top eight had the same cause, and it wasn't a hard task. I had come back to a long chat hours later.
+
+Claude keeps a saved copy of your chat for a short time, up to an hour, and reading from that copy is cheap. After a longer break it's gone, so your next message sends the whole chat again at a much higher price. Even if that message is just "ok, next".
+
+- **New topic?** Use `/clear` or open a new session.
+- **Same topic?** Run `/compact` before you leave, while the copy is still there. You come back to a short summary.
+
+[Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
