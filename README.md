@@ -40,6 +40,7 @@ If one saved you time, a star helps. If you know a better one, open a PR.
 - [Make it prove a number before you publish it](#23-make-it-prove-a-number-before-you-publish-it)
 - [Compare old and new on a real project](#24-compare-old-and-new-on-a-real-project)
 - [A new test has to fail first](#26-a-new-test-has-to-fail-first)
+- [Try your parser on 100 real files](#29-try-your-parser-on-100-real-files)
 
 ## 1. Keep CLAUDE.md short
 
@@ -238,3 +239,18 @@ Claude keeps a saved copy of your chat for a short time, up to an hour, and read
 - **Same topic?** Run `/compact` before you leave, while the copy is still there. You come back to a short summary.
 
 [Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+
+## 29. Try your parser on 100 real files
+
+When Claude writes code that reads a file format, it also writes the test files. Those only have the cases it already thought of, so they pass.
+
+Today I needed a small checker that reads GitHub workflow files without a YAML library. The tests passed, so I asked for one more thing:
+
+```
+Download about 100 real workflow files from popular repos. Read them with your code
+and with a real YAML library, and show me every file where the answers differ.
+```
+
+96 of 98 matched. The other two used a YAML feature I hadn't thought about, where one step is written once and used twice. That was fine for my checker, but now I know the limit and could write it down.
+
+The real library is only for the check. Your code doesn't have to depend on it.
